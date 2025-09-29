@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Song</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      cursor: pointer; /* indicates user can click */
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      color: #fff;
+      position: relative;
+    }
+    #bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    .overlay-text {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+      font-size: 2em;
+      color: #fff;
+      text-shadow: 0 0 10px #000;
+    }
+  </style>
+</head>
+<body>
+  <img id="bg-image" src="your-image.jpg" alt="Song Cover">
+  <div class="overlay-text">Click anywhere to play the song</div>
+  <audio id="song" src="your-song.mp3"></audio>
+
+  <script>
+    const audio = document.getElementById('song');
+
+    function playSong() {
+      audio.play().catch(err => {
+        console.log('Playback failed:', err);
+      });
+      document.querySelector('.overlay-text').style.display = 'none'; // hide text after click
+      document.body.removeEventListener('click', playSong); // remove listener
+    }
+
+    // Play on any click
+    document.body.addEventListener('click', playSong);
+  </script>
+</body>
+</html>
